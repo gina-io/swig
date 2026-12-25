@@ -1,0 +1,5 @@
+kind: fixed
+body: 'The `date` format `h`, the hour on a 12-hour clock with a leading zero, prints `12` at noon and at midnight, as Django does, in all four flavors and in swig-django''s `time` filter. It printed `0` at noon and `00` at midnight; the format `g` was already right. Precompiled templates need no recompile.'
+time: 2026-12-25T03:25:50.110281+00:00
+custom:
+  Issue: ""

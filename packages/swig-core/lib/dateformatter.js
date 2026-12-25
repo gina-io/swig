@@ -167,8 +167,8 @@ exports.G = function (input) {
   return input.getHours();
 };
 exports.h = function (input) {
-  var h = input.getHours();
-  return ((h < 10 || (12 < h && 22 > h)) ? '0' : '') + ((h < 12) ? h : h - 12);
+  var h = exports.g(input);
+  return (h < 10 ? '0' : '') + h;
 };
 exports.H = function (input) {
   var h = input.getHours();
