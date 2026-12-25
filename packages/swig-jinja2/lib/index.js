@@ -131,7 +131,15 @@ exports.setDefaults = function (options) {
  * Mutates the shared dateformatter's tzOffset — affects every frontend
  * (native swig + swig-jinja2) because both consume the same module instance.
  *
- * @param  {number} offset Offset from GMT, in minutes (west of GMT).
+ * @example
+ * jinja2.setDefaultTZOffset(-120);
+ * // => every date is formatted at GMT+2
+ * @example
+ * jinja2.setDefaultTZOffset('local');
+ * // => each date is formatted with the offset it has in the process's own
+ * //    time zone, so summer and winter dates both read right
+ *
+ * @param  {number|'local'} offset Offset from GMT, in minutes (west of GMT), or `'local'` for the offset each date has in the process's own time zone.
  * @return {undefined}
  */
 exports.setDefaultTZOffset = function (offset) {

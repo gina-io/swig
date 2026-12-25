@@ -21,6 +21,8 @@ exports.tzOffset = 0;
 // Offset sign convention: minutes WEST of GMT, matching JS
 // Date#getTimezoneOffset() and PHP date(). Counterintuitive at
 // first glance: -240 renders as GMT+4, +240 renders as GMT-4.
+// The string 'local' gives each date the offset it has in the process's
+// own time zone, instead of one number for every date.
 exports.DateZ = function () {
   var members = {
       'default': ['getUTCDate', 'getUTCDay', 'getUTCFullYear', 'getUTCHours', 'getUTCMilliseconds', 'getUTCMinutes', 'getUTCMonth', 'getUTCSeconds', 'toISOString', 'toGMTString', 'toUTCString', 'valueOf', 'getTime'],
@@ -43,7 +45,12 @@ exports.DateZ = function () {
     };
   });
 
-  this.setTimezoneOffset(exports.tzOffset);
+  // With 'local' the date keeps the offset read above, its own in the
+  // process's time zone. One number for every date is an hour off for the
+  // dates of the other season in a zone with a clock change.
+  if (exports.tzOffset !== 'local') {
+    this.setTimezoneOffset(exports.tzOffset);
+  }
 };
 exports.DateZ.prototype = {
   getTimezoneOffset: function () {
