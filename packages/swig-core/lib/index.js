@@ -15,7 +15,7 @@
  *
  * @type {String}
  */
-exports.version = "2.12.6";
+exports.version = "2.13.0";
 
 exports.utils = require('./utils');
 exports.security = require('./security');

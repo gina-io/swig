@@ -1,5 +1,0 @@
-kind: added
-body: '`setDefaultTZOffset()` accepts the string `''local''`, in all four flavors and the runtime-only build: a date filter given no offset then formats each date with the offset that date has in the process''s own time zone, so summer and winter dates both print the right hour in a zone with a clock change. One number, such as today''s offset, applies to every date: a date of the other season prints an hour off (half an hour where the clock moves by half an hour), and a local midnight can print the day before. swig-django''s `time` filter follows the setting too, an offset given in the template still wins, and the default stays 0. On earlier releases `setDefaultTZOffset(''local'')` makes the filter print an empty string. Precompiled templates need no recompile.'
-time: 2026-12-25T02:53:47.745711+00:00
-custom:
-  Issue: ""

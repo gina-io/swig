@@ -27,7 +27,7 @@ exports.name = 'jinja2';
  *
  * @type {String}
  */
-exports.version = "2.12.6";
+exports.version = "2.13.0";
 
 /**
  * Expression-level parser — Pratt-style recursive descent that consumes

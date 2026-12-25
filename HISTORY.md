@@ -1,3 +1,12 @@
+[2.13.0](https://github.com/gina-io/swig/tree/v2.13.0) / 2026-12-25
+-------------------------------------------------------------------
+
+* **Added** `setDefaultTZOffset()` accepts the string `'local'`, in all four flavors and the runtime-only build: a date filter given no offset then formats each date with the offset that date has in the process's own time zone, so summer and winter dates both print the right hour in a zone with a clock change. One number, such as today's offset, applies to every date: a date of the other season prints an hour off (half an hour where the clock moves by half an hour), and a local midnight can print the day before. swig-django's `time` filter follows the setting too, an offset given in the template still wins, and the default stays 0. On earlier releases `setDefaultTZOffset('local')` makes the filter print an empty string. Precompiled templates need no recompile.
+
+* **Fixed** The `date` filter uses an offset of `0`, in swig, swig-twig and swig-jinja2: `{{ v|date("H:i", 0) }}` prints the UTC time whatever `setDefaultTZOffset()` was given. It read `0` as no offset, so the template got the default offset instead. An offset that is missing, null or an empty string still means the default. swig-django's `date` and `time` filter functions do the same when code calls them with an offset (its templates pass a filter one argument, the format). Precompiled templates need no recompile.
+
+* **Fixed** The `date` format `h`, the hour on a 12-hour clock with a leading zero, prints `12` at noon and at midnight, as Django does, in all four flavors and in swig-django's `time` filter. It printed `0` at noon and `00` at midnight; the format `g` was already right. Precompiled templates need no recompile.
+
 [2.12.6](https://github.com/gina-io/swig/tree/v2.12.6) / 2026-11-21
 -------------------------------------------------------------------
 
